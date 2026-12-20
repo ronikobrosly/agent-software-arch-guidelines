@@ -1,5 +1,8 @@
-# https://tree.nathanfriend.com/?s=(%27options!(%27fancyN~fullPQh!false~trailingSlashN~rootDotN)~T(%27T%27pyproject.toml6uv.lock6README.md6CLAUDE.md6.gitWDockzfile6.dockzWMakefile6src-B-Yo*B*H7XKX85-job1*Z5__*etl*4JXmodel*4mQhX4VX9*4B*4io_9X4aws_956Gs-FG5-unit*FG0J0mQh0V0io_90aws_90H70K080YntegrQion*FG0happy_pQhIFigO1O2IH_results56docs-a.md-b.pdf-c.txt6scripts-expziment15-run_H_explore_output.sh%27)~vzsion!%271%27)*-4-640XG_4%20%205.py6%5Cn7_snowflake8googlemaps_api_call9utilsBZ__5FconfGtestHquzyI0bad_Jprocess7_dQaKget_s3_FigN!trueOIfeQuresQatTsource!VxgboostWignore6X5*Ymain5-iZ__initzer%01zZYXWVTQONKJIHGFB9876540-*
+# https://tree.nathanfriend.com/?s=(%27optizs!(%27fancyT~fullPath!false~trailingSlashT~rootDotT)~V(%27V%27pyproject.toml2uv.lQ2README.md2CLAUDE.md2.gitXDQerfile2.dQerXMakefile2srcG6GYo*6*F54*N4*O4GW*Z4__*W4*etlK6K5_B4K74*JK6KJs4%20%23%20B%20Js%20%7Bnot%20AI%2FML%20Js%7D*8K6Kio_84Kaws_842HsG9H4Gunit*9H0process_5_B0math0xgboost0io_80aws_80F50N0O0Yntegratiz*BKmQ_5_B.csvKmQ_7_B.jsz*9H0happy_path0bad_9ig0bad_Fresults42docsGa.mdGb.pdfGc.txt2scriptsGexperiment14Grun_Fexplore_output.sh%27)~versiz!%271%27)*G--%20%2004*H_2%5Cn4.py5snowflake6Z__47googlemaps8utils9czfBdataFquery_G2-HtestJmodelK*-Nget_s3_9igO7_api_callQockT!trueVsource!Wjob_xxxXignore2Ymain4GiZ__initzon%01zZYXWVTQONKJHGFB98765420-*
 
+
+
+```
 .
 ├── pyproject.toml
 ├── uv.lock
@@ -17,13 +20,16 @@
 │   │   ├── query_snowflake.py
 │   │   ├── get_s3_config.py
 │   │   └── googlemaps_api_call.py
-│   └── job1/
+│   └── job_xxx/
 │       ├── __init.py__
+│       ├── job_xxx.py
 │       ├── etl/
-│       │   └── process_snowflake_data.py
+│       │   ├── __init__.py
+│       │   ├── snowflake_data.py
+│       │   └── googlemaps.py
 │       ├── model/
-│       │   ├── math.py
-│       │   └── xgboost.py
+│       │   ├── __init__.py
+│       │   └── models.py # data models (not AI/ML models)
 │       └── utils/
 │           ├── __init__.py
 │           ├── io_utils.py
@@ -42,11 +48,12 @@
 │   │   ├── test_googlemaps_api_call.py
 │   │   └── test_main.py
 │   └── integration/
+│       ├── data/
+│       │   ├── mock_snowflake_data.csv
+│       │   └── mock_googlemaps_data.json
 │       ├── conftest.py
 │       ├── test_happy_path.py
 │       ├── test_bad_config.py
-│       ├── test_bad_features1.py
-│       ├── test_bad_features2.py
 │       └── test_bad_query_results.py
 ├── docs/
 │   ├── a.md
@@ -55,3 +62,4 @@
 └── scripts/
     ├── experiment1.py
     └── run_query_explore_output.sh
+```
