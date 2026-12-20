@@ -1,4 +1,4 @@
-# Batch inference job structure
+# Batch inference app structure
 
 ```
 .
@@ -13,6 +13,7 @@
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                      # composition root / thin dispatcher
+│   ├── config.py                    # AppConfig + Environment, importable by jobs
 │   ├── io/
 │   │   ├── __init__.py
 │   │   ├── query_snowflake.py       # pull the population to score
@@ -23,6 +24,7 @@
 │   └── job_xxx/
 │       ├── __init__.py
 │       ├── job_xxx.py               # facade: load -> features -> predict -> postprocess
+│       ├── models.py                # pydantic data models (not AI/ML models)
 │       ├── etl/
 │       │   ├── __init__.py
 │       │   └── build_features.py    # pure feature transformations
@@ -31,9 +33,6 @@
 │       │   ├── predict.py           # pure: model + features -> raw predictions
 │       │   ├── prompts.py           # prompt templates (LLM jobs)
 │       │   └── postprocess.py       # thresholds, parsing LLM output, validation
-│       ├── model/
-│       │   ├── __init__.py
-│       │   └── models.py            # data models (not AI/ML models)
 │       └── utils/
 │           ├── __init__.py
 │           ├── io_utils.py

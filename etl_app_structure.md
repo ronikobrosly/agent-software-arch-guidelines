@@ -1,4 +1,4 @@
-# ETL job structure
+# ETL app structure
 
 
 ```
@@ -14,6 +14,7 @@
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                               # composition root / thin dispatcher
+│   ├── config.py                             # AppConfig + Environment, importable by jobs
 │   ├── io/
 │   │   ├── __init__.py
 │   │   ├── query_snowflake.py                # extract: raw source data
@@ -22,13 +23,11 @@
 │   └── job_xxx/
 │       ├── __init__.py
 │       ├── job_xxx.py                        # facade: extract -> transform -> load
+│       ├── models.py                         # pydantic data models (not AI/ML models)
 │       ├── etl/
 │       │   ├── __init__.py
 │       │   ├── snowflake_data.py             # pure transformations
 │       │   └── googlemaps.py                 # pure transformations
-│       ├── model/
-│       │   ├── __init__.py
-│       │   └── models.py # data models (not AI/ML models)
 │       └── utils/
 │           ├── __init__.py
 │           ├── io_utils.py

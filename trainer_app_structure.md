@@ -1,4 +1,4 @@
-# Trainer job structure
+# Trainer app structure
 
 ```
 .
@@ -13,14 +13,16 @@
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                               # composition root / thin dispatcher
+│   ├── config.py                             # AppConfig + Environment, importable by jobs
 │   ├── io/
 │   │   ├── __init__.py
 │   │   ├── query_snowflake.py                # pull training data
 │   │   ├── get_s3_config.py
 │   │   └── googlemaps_api_call.py            # enrichment data
-│   └── job1/
+│   └── job_xxx/
 │       ├── __init__.py
-│       ├── job1.py                       # facade: pull data -> features -> train -> evaluate -> save
+│       ├── job_xxx.py                       # facade: pull data -> features -> train -> evaluate -> save
+│       ├── models.py                        # pydantic data models (not AI/ML models)
 │       ├── etl/
 │       │   ├── __init__.py
 │       │   ├── process_snowflake_data.py     # pure cleaning/transformations

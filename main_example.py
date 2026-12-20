@@ -1,9 +1,9 @@
 """Example `src/main.py` for a pure ETL project: composition root and thin dispatcher.
 
 This file is a reference for how `main.py` should look in a project that follows
-`AGENTS.md` and was declared a non-inference, pure ETL job (see
-`etl_job_structure.md`). A project holds one kind of job; `JobType` enumerates
-the individual ETL jobs it can run. For a trainer, batch inference, or
+`AGENTS.md` and was declared a non-inference, pure ETL app (see
+`etl_app_structure.md`). A project is one kind of app; `JobType` enumerates
+the individual jobs it can run. For a trainer, batch inference, or
 real-time API project, keep the same skeleton and change the enum members and
 the job facades being dispatched.
 
@@ -14,6 +14,10 @@ It does only the following, in order:
 3. Fetches secrets
 4. Reads the config file into a validated config object
 5. Dispatches to exactly one job facade
+
+`AppConfig` and `Environment` live in `src/config.py` (see `config_example.py`)
+so job modules can import them without importing `main.py`. `JobType` stays
+here because only the dispatcher needs it.
 
 No business logic lives here. Each job's facade (`src/<job_name>/<job_name>.py`) owns
 its own extract -> transform -> load flow. `main.py` only
@@ -33,7 +37,7 @@ from enum import StrEnum
 from pathlib import Path
 from types import MappingProxyType
 
-from pydantic import BaseModel, ConfigDict
+from src.config import AppConfig, Environment
 
 # ---------------------------------------------------------------------------
 # Enums
@@ -50,38 +54,6 @@ class JobType(StrEnum):
     PARTS_SUPPLY_SIMULATION = (
         "parts_supply_simulation"  # finite-state machine simulation
     )
-
-
-class Environment(StrEnum):
-    """Deployment environments. Delete this enum (and its uses) if the project
-    has no notion of QA/Testing/Staging/Prod."""
-
-    QA = "qa"
-    TESTING = "testing"
-    STAGING = "staging"
-    PROD = "prod"
-
-
-# ---------------------------------------------------------------------------
-# Config object
-# ---------------------------------------------------------------------------
-
-
-class AppConfig(BaseModel):
-    """Validated, immutable config handed to the job facade.
-
-    Fields shared by every job live here. Job-specific settings go in the
-    `settings` mapping (or in a job-specific pydantic model that the job
-    facade builds from it).
-    """
-
-    model_config = ConfigDict(frozen=True, arbitrary_types_allowed=True)
-
-    job_type: JobType
-    environment: Environment
-    log_level: str = "INFO"
-    settings: Mapping[str, object]
-    secrets: Mapping[str, str]
 
 
 # ---------------------------------------------------------------------------
@@ -157,7 +129,6 @@ def build_config_path(config_dir: Path, environment: Environment) -> Path:
 
 
 def build_config(
-    job_type: JobType,
     environment: Environment,
     raw_config: Mapping[str, object],
     secrets: Mapping[str, str],
@@ -168,7 +139,6 @@ def build_config(
     if not isinstance(settings, dict):
         raise TypeError("`settings` in the config file must be a table/mapping")
     return AppConfig(
-        job_type=job_type,
         environment=environment,
         log_level=log_level,
         settings=MappingProxyType(settings),
@@ -215,15 +185,15 @@ def read_config_file(config_path: Path) -> Mapping[str, object]:
 # ---------------------------------------------------------------------------
 
 
-def run_job(config: AppConfig, logger: logging.Logger) -> None:
+def run_job(job_type: JobType, config: AppConfig, logger: logging.Logger) -> None:
     """Thin dispatcher: pick one ETL job facade and hand it the config.
 
     Job modules are imported lazily so a run only loads the code (and
     dependencies) of the job it actually executes.
     """
-    logger.info("Starting %s job", config.job_type.value)
+    logger.info("Starting %s job", job_type.value)
 
-    match config.job_type:
+    match job_type:
         case JobType.CUSTOMER_JOURNEY:
             from src.customer_journey.customer_journey import run_customer_journey
 
@@ -241,7 +211,7 @@ def run_job(config: AppConfig, logger: logging.Logger) -> None:
 
             run_parts_supply_simulation(config)
 
-    logger.info("Finished %s job", config.job_type.value)
+    logger.info("Finished %s job", job_type.value)
 
 
 # ---------------------------------------------------------------------------
@@ -269,11 +239,11 @@ def main() -> None:
     secrets = fetch_secrets(environment, REQUIRED_SECRETS)
 
     # 5. Config object
-    config = build_config(job_type, environment, raw_config, secrets)
+    config = build_config(environment, raw_config, secrets)
 
     # 6. Dispatch
     try:
-        run_job(config, logger)
+        run_job(job_type, config, logger)
     except Exception:
         logger.exception("Job %s failed", job_type.value)
         raise

@@ -1,4 +1,4 @@
-# Real time API inference job structure
+# Real time API inference app structure
 
 ```
 .
@@ -13,6 +13,7 @@
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                      # composition root: builds the FastAPI app, loads model once at startup
+│   ├── config.py                    # AppConfig + Environment, importable by jobs
 │   ├── api/
 │   │   ├── __init__.py
 │   │   ├── routes.py                # thin handlers: /predict, /health, /ready
@@ -27,15 +28,13 @@
 │   └── job_xxx/
 │       ├── __init__.py
 │       ├── job_xxx.py               # facade: validate -> features -> predict -> postprocess
+│       ├── models.py                # pydantic data models (not AI/ML models)
 │       ├── inference/
 │       │   ├── __init__.py
 │       │   ├── build_features.py    # pure, per-request feature transformations
 │       │   ├── predict.py           # pure: model + features -> prediction
 │       │   ├── prompts.py           # prompt templates (LLM APIs)
 │       │   └── postprocess.py       # output checks, guardrails, formatting
-│       ├── model/
-│       │   ├── __init__.py
-│       │   └── models.py            # data models (not AI/ML models)
 │       └── utils/
 │           ├── __init__.py
 │           └── logging_utils.py     # request IDs, latency logging
