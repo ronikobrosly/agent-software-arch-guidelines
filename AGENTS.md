@@ -62,6 +62,7 @@ The `Makefile` should have the following commands:
 
 ## Testing
 
+The tests should not extend beyond the boundary of the application. Calls to be AWS/GCP/Azure, API calls to external services, calls to databases, etc should all be mocked. The mock data to various external sources should be saved in the `tests/` folder in a folder named `data/`. They should be saved as CSVs or JSON or other simple flatfiles.  
 
 ## Types of app templates, and their file and folder structure
 
