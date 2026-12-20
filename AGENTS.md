@@ -28,7 +28,10 @@ There are a few architectural decision points that must be made at the start. Th
 2) Is this meant to be a short-term, quick project or full-on deployed software that requires rigor?
     - short-term/quick project: skip the `Dockerfile`, `.dockerignore`, `Makefile`, and tests. Simple `uv` will suffice.
     - will be deployed and needs rigor: use Docker, `Makefile`, and full test suite. 
-3) Should any of the following extra utilities or software be included?
+3) Should there be a notion of QA/Testing/Staging/Prod environments?
+    - No
+    - Yes 
+4) Should any of the following extra utilities or software be included?
     - `alembic` for maintaining a record of migrations
     - databases-specific software (e.g. should the agent expect that Postgres will be used?) 
     - `sqlalchemy` in case the user wants to avoid writing raw SQL and use an ORM
@@ -92,8 +95,26 @@ This is a real time API that performs inference. It may potentially require a pi
 
 See `realtime_inference_job_structure.md` for an example file and folder tree.
 
+
+## `main.py` entrypoint
+
+The `main.py` entrypoint should do the following:
+
+* Specify a `JobType` enum that enumerates job types
+* `JobType` is specified from environmental variables
+* Secrets are fetched
+* Environmental variables are fetched
+* If QA/Testing/Staging/Prod environments are involved, they are determined here
+* Config files are read and a config object is created 
+* There is an if/else or switch statement that runs one of the job types
+
+See an example in `main_example.py`
+
 ## Misc
 
 * All methods should begin with a verb (e.g. `pull_s3_data`, `fetch_config`, etc.)
 * Type hints should be used throughout
-* 
+* The built-in logging library should be used and logs should be formatted with:
+    - kind of log (e.g. INFO, DEBUG, WARNING, etc.)
+    - environment type
+    - UTC timestamp with time as '%H:%M:%S'
