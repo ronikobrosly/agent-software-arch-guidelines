@@ -2,7 +2,7 @@
 
 ## Overview
 
-The purpose of this repo is to codify my preferences for python-based, data science or AI/ML engineering software. For is overkill for any effort that can be accomplished for < 400 lines of code; this is only meant for python projects that involve more than a single, small script. It is influenced by the following software patterns:
+The purpose of this repo is to codify my preferences for python-based, data science or AI/ML engineering software. For is overkill for any effort that can be accomplished for < 500 lines of code; this is only meant for python projects that involve more than a single, small script. It is influenced by the following software patterns:
 
 - Compositionality (instead of inheritance)
     - Compositional root pattern
@@ -11,7 +11,7 @@ The purpose of this repo is to codify my preferences for python-based, data scie
     - keep domain rules and transformations pure and deterministic
     - keep I/O and network calls separate
     - idempotency
-    - but no recursive functions, sum, filter, etc type functions
+    - but no recursive functions, sum, filter, reduce, etc. type functions
     - dictionaries should be immutable (with either `frozendict` in python 3.15+ or `types.MappingProxyType` if earlier version of python. Otherwise, don't care about immutability.)
 - A thin "dispatcher" or "front controller" pattern
 - "Facade" pattern
@@ -47,7 +47,7 @@ The `Makefile` should have the following commands:
 - `test`: run build image and run tests in the container
 - `run`: build and run trainer in the local enviornment
 - `stop`: stop the application and container
-- `get-logs`: stream logs from the running container
+- `get-logs`: get logs from the running container
 
 
 ## Testing
